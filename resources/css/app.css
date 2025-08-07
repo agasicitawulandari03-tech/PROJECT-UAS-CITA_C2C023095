@@ -1,5 +1,11 @@
 /* resources/css/app.css */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lobster&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
 * {
     margin: 0;
@@ -11,7 +17,7 @@ body {
     font-family: 'Inter', sans-serif;
     margin: 0;
     padding: 0;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, #a8c0ff 0%, #c8b5db 100%);
     min-height: 100vh;
     position: relative;
 }
@@ -24,18 +30,16 @@ body::before {
     width: 100%;
     height: 100%;
     background: 
-        radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
-        radial-gradient(circle at 40% 80%, rgba(79, 172, 254, 0.1) 0%, transparent 50%);
+        radial-gradient(circle at 20% 50%, rgba(168, 192, 255, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(200, 181, 219, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(168, 192, 255, 0.1) 0%, transparent 50%);
     pointer-events: none;
     z-index: -1;
 }
 
 .navbar {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
-    color: #2c3e50;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #ffffff;
     padding: 16px 24px;
     display: flex;
     justify-content: space-between;
@@ -43,41 +47,75 @@ body::before {
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: 
+        0 4px 6px rgba(0, 0, 0, 0.15),
+        0 8px 25px rgba(102, 126, 234, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
     transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .navbar:hover {
-    box-shadow: 0 6px 30px rgba(0, 0, 0, 0.15);
+    box-shadow: 
+        0 6px 10px rgba(0, 0, 0, 0.2),
+        0 12px 35px rgba(102, 126, 234, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .navbar .logo {
-    font-size: 1.8em;
+    font-family: 'Poppins', sans-serif;
+    font-size: 2em;
     font-weight: 700;
-    color: #2c3e50;
+    color: #ffffff;
     text-decoration: none;
     transition: all 0.3s ease;
+    text-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.2),
+        0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .navbar .logo:hover {
-    color: #3498db;
+    color: #f8f9fa;
+    text-shadow: 
+        0 3px 6px rgba(0, 0, 0, 0.3),
+        0 1px 2px rgba(0, 0, 0, 0.1);
+    transform: translateY(-1px);
+}
+
+.navbar .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0;
 }
 
 .navbar .nav-links a {
-    color: #2c3e50;
+    color: #ffffff;
     text-decoration: none;
     margin-left: 24px;
     font-size: 1.1em;
-    font-weight: 500;
+    font-weight: 600;
     position: relative;
     transition: all 0.3s ease;
-    padding: 8px 16px;
+    padding: 10px 20px;
     border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 2px 4px rgba(0, 0, 0, 0.1),
+        0 4px 12px rgba(0, 0, 0, 0.05),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .navbar .nav-links a:hover {
-    color: #3498db;
-    background: rgba(52, 152, 219, 0.1);
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.15),
+        0 8px 20px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
 }
 
 .container {
@@ -96,10 +134,19 @@ body::before {
 }
 
 .text-4xl {
-    font-size: 2.8em;
-    color: #2c3e50;
-    font-weight: 700;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    font-family: 'Poppins', sans-serif;
+    font-size: 3.2em;
+    color: #ffffff;
+    font-weight: 800;
+    text-shadow: 
+        0 4px 8px rgba(0, 0, 0, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.2);
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: white;
+    background-clip: text;
 }
 
 .font-bold {
@@ -111,14 +158,27 @@ body::before {
 }
 
 .text-lg {
-    font-size: 1.2em;
-    color: #34495e;
-    font-weight: 400;
+    font-size: 1.3em;
+    font-weight: 500;
     line-height: 1.6;
+    color: #2c3e50;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
 }
 
 .text-gray-600 {
     color: #6c757d;
+}
+
+.text-black {
+    color: #2c3e50;
+}
+
+.text-white {
+    color: #ffffff;
+}
+
+.custom-title-font {
+    font-family: 'Lobster', cursive;
 }
 
 .mt-8 {
@@ -138,10 +198,6 @@ body::before {
 .bg-pink-500 {
     background: linear-gradient(135deg, #e74c3c, #c0392b);
     box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
-}
-
-.text-white {
-    color: white;
 }
 
 .rounded-lg {
@@ -239,7 +295,7 @@ body::before {
 }
 
 .col-span-full {
-    grid-column: span / full-end;
+    grid-column: 1 / full-end;
 }
 
 .bg-yellow-500 {
@@ -814,7 +870,7 @@ textarea.form-control {
 /* Responsive Design */
 @media (max-width: 768px) {
     .text-4xl {
-        font-size: 2.2em;
+        font-size: 2.5em;
     }
     
     .container {
@@ -826,15 +882,24 @@ textarea.form-control {
     }
     
     .navbar {
-        padding: 12px 16px;
+        padding: 16px 20px;
     }
     
     .navbar .logo {
-        font-size: 1.5em;
+        font-size: 1.8em;
+    }
+    
+    .navbar .nav-links {
+        gap: 4px;
     }
     
     .navbar .nav-links a {
-        margin-left: 16px;
-        font-size: 1em;
+        font-size: 0.95em;
+        padding: 10px 16px;
+        margin: 0;
+    }
+    
+    .text-lg {
+        font-size: 1.1em;
     }
 }

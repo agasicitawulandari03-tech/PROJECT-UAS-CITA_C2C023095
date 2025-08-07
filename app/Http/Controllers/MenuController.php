@@ -3,17 +3,31 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\MenuItem; // Pastikan ini ada dan mengarah ke model MenuItem Anda
+use App\Models\MenuItem;
 
 class MenuController extends Controller
 {
+    /**
+     * Menampilkan daftar menu dengan fitur pencarian.
+     *
+     * @return \Illuminate\View\View
+     */
     public function index()
     {
-        // Ambil semua menu item dari database
-        // Anda bisa menambahkan ->where('is_available', true) jika ada kolom is_available
-        $menuItems = MenuItem::all();
+        // Ambil input pencarian dari URL, jika ada
+        $searchQuery = request('search');
 
-        // Kirim data menu item ke view
-        return view('menu.index', compact('menuItems'));
+        // Jika ada kata kunci pencarian, filter menu berdasarkan nama saja.
+        // Bagian orWhere('topping', ...) dihapus karena kolomnya tidak ada.
+        if ($searchQuery) {
+            $menuItems = MenuItem::where('name', 'LIKE', '%' . $searchQuery . '%')
+                             ->get();
+        } else {
+            // Jika tidak ada pencarian, tampilkan semua menu
+            $menuItems = MenuItem::all();
+        }
+
+        // Kirim data menu dan kata kunci pencarian ke view
+        return view('menu.index', compact('menuItems', 'searchQuery'));
     }
 }

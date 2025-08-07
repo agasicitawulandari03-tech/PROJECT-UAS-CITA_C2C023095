@@ -5,35 +5,44 @@
         <h1 class="text-4xl font-bold text-gray-800 mb-4">Daftar Menu Es Krim</h1>
         <p class="text-lg text-gray-600">Nikmati pilihan es krim lezat kami.</p>
 
-        <div class="grid-container mt-8"> {{-- Ganti grid dengan kelas kustom Anda, misalnya 'grid-container' --}}
+        {{-- Formulir Pencarian Baru --}}
+        <form action="{{ route('menu.index') }}" method="GET" class="flex justify-center mt-8 mb-8">
+            <input type="text" name="search" placeholder="Cari menu..."
+                   class="w-full max-w-lg px-4 py-2 border rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                   value="{{ $searchQuery ?? '' }}">
+        </form>
+
+        <div class="grid-container mt-8">
+            {{-- Menggunakan @forelse untuk menangani kasus pencarian kosong --}}
             @forelse($menuItems as $item)
-                <div class="menu-item-card"> {{-- Ganti dengan kelas kustom Anda, misalnya 'menu-item-card' --}}
+                <div class="menu-item-card">
                     @if($item->image)
-                        {{-- Baris ini akan menampilkan gambar jika ada --}}
-                        <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->name }}" class="menu-item-image"> {{-- Ganti dengan kelas kustom Anda --}}
+                        <img src="{{ asset('storage/' . $item->image) }}" alt="{{ $item->name }}" class="menu-item-image">
                     @else
-                        {{-- Jika tidak ada gambar, tampilkan placeholder atau teks alternatif --}}
                         <div class="no-image-placeholder">No Image</div>
                     @endif
-                    <h2 class="menu-item-title">{{ $item->name }}</h2> {{-- Ganti dengan kelas kustom --}}
-                    <p class="menu-item-description">{{ $item->description }}</p> {{-- Ganti dengan kelas kustom --}}
-                    <span class="menu-item-price">Rp {{ number_format($item->price, 0, ',', '.') }}</span> {{-- Ganti dengan kelas kustom --}}
-                    {{-- Asumsi ada kolom is_available di tabel menu_items Anda --}}
-                    @if ($item->is_available ?? true) {{-- Gunakan null coalescing operator jika is_available bisa null --}}
+                    <h2 class="menu-item-title">{{ $item->name }}</h2>
+                    <p class="menu-item-description">{{ $item->description }}</p>
+                    <span class="menu-item-price">Rp {{ number_format($item->price, 0, ',', '.') }}</span>
+                    @if ($item->is_available ?? true)
                         <form action="{{ route('cart.add', $item->id) }}" method="POST" class="mt-4">
                             @csrf
-                            <button type="submit" class="add-to-cart-button">Tambah ke Keranjang</button> {{-- Ganti dengan kelas kustom --}}
+                            <button type="submit" class="add-to-cart-button">Tambah ke Keranjang</button>
                         </form>
                     @else
-                        <p class="not-available-text">Stok Habis</p> {{-- Ganti dengan kelas kustom --}}
+                        <p class="not-available-text">Stok Habis</p>
                     @endif
                 </div>
             @empty
-                <p class="no-menu-text">Belum ada menu yang ditambahkan.</p> {{-- Ganti dengan kelas kustom --}}
+                {{-- Pesan ini akan muncul jika $menuItems kosong --}}
+                <p class="col-span-full no-menu-text">
+                    Maaf, tidak ada menu yang ditemukan untuk kata kunci "{{ $searchQuery }}".
+                </p>
             @endforelse
         </div>
+
         <div class="mt-8">
-            <a href="/cart" class="view-cart-button">Lihat Keranjang Anda</a> {{-- Ganti dengan kelas kustom --}}
+            <a href="/cart" class="view-cart-button">Lihat Keranjang Anda</a>
         </div>
     </div>
 @endsection
